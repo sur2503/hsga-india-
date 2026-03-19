@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSGA Telangana — Official Data Collection Questionnaire</title>
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-light: #2c4a7c;
+    --gold: #b8960c;
+    --gold-light: #d4af37;
+    --bg: #eef2f7;
+    --white: #ffffff;
+    --border: #c5cdd8;
+    --text: #1a202c;
+    --text-muted: #64748b;
+    --row-alt: #f0f4fa;
+    --section-bg: #dce6f5;
+    --success: #16a34a;
+    --danger: #dc2626;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 14px;
+  }
+
+  /* ===== HEADER (matches PDF exactly) ===== */
+  .main-header {
+    background: var(--navy);
+    color: white;
+    padding: 0;
+    position: relative;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 30px 15px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .header-left h1 {
+    font-size: 1.35em;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .header-left .subtitle {
+    font-size: 0.82em;
+    font-style: italic;
+    opacity: 0.85;
+  }
+
+  .header-right {
+    text-align: right;
+    font-size: 0.85em;
+    line-height: 2;
+  }
+
+  .header-right span {
+    display: block;
+    border-bottom: 1px dotted rgba(255,255,255,0.4);
+    min-width: 200px;
+  }
+
+  .header-bar {
+    background: var(--gold);
+    height: 4px;
+  }
+
+  /* ===== META CARD ===== */
+  .meta-card {
+    background: var(--white);
+    margin: 20px auto;
+    max-width: 1400px;
+    padding: 20px 25px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    border-left: 4px solid var(--gold);
+  }
+
+  .meta-card label {
+    display: block;
+    font-size: 0.75em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .meta-card input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95em;
+    font-family: inherit;
+  }
+
+  .meta-card input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(184,150,12,0.15);
+  }
+
+  /* ===== CONTAINER ===== */
+  .page-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 15px 30px;
+  }
+
+  /* ===== PROGRESS ===== */
+  .progress-wrap {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .progress-wrap .bar {
+    flex: 1;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .progress-wrap .bar .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--success));
+    border-radius: 5px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-wrap .pct {
+    font-weight: 700;
+    font-size: 0.9em;
+    color: var(--navy);
+    min-width: 45px;
+    text-align: right;
+  }
+
+  /* ===== TAB NAVIGATION ===== */
+  .tab-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-bottom: 0;
+  }
+
+  .tab-strip button {
+    padding: 10px 16px;
+    border: none;
+    background: var(--white);
+    color: var(--text-muted);
+    font-size: 0.78em;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    position: relative;
+    top: 1px;
+  }
+
+  .tab-strip button:hover {
+    background: #f1f5f9;
+    color: var(--navy);
+  }
+
+  .tab-strip button.active {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+  }
+
+  .tab-strip button .num {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.1);
+    font-size: 0.85em;
+  }
+
+  .tab-strip button.active .num {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+  }
+
+  /* ===== TAB PANELS ===== */
+  .tab-panel {
+    display: none;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 0 6px 6px 6px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .tab-panel.active { display: block; }
+
+  /* Section Title — matches PDF gold bar */
+  .sec-title {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: white;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ===== DATA TABLES (match PDF style) ===== */
+  .data-table-wrap {
+    overflow-x: auto;
+    margin: 10px 0 20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82em;
+  }
+
+  .data-table thead th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.88em;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  .data-table thead th:last-child { border-right: none; }
+
+  .data-table tbody td {
+    padding: 4px 5px;
+    border-bottom: 1px solid #e8ecf1;
+    border-right: 1px solid #e8ecf1;
+    vertical-align: middle;
+  }
+
+  .data-table tbody td:last-child { border-right: none; }
+
+  .data-table tbody tr:nth-child(even) {
+    background: #fafbfd;
+  }
+
+  .data-table tbody tr:hover {
+    background: #f0f6ff;
+  }
+
+  .data-table .sec-cell {
+    background: var(--section-bg) !important;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.92em;
+    white-space: nowrap;
+    padding-left: 10px;
+    border-right: 2px solid var(--navy) !important;
+  }
+
+  .data-table .stage-cell {
+    font-weight: 500;
+    white-space: nowrap;
+    padding-left: 12px;
+    color: #334155;
+  }
+
+  .data-table input[type="text"],
+  .data-table input[type="number"],
+  .data-table textarea {
+    width: 100%;
+    min-width: 90px;
+    padding: 5px 7px;
+    border: 1px solid #dce1e8;
+    border-radius: 3px;
+    font-size: 1em;
+    font-family: inherit;
+    background: #fff;
+    transition: border-color 0.2s;
+  }
+
+  .data-table input:focus,
+  .data-table textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(184,150,12,0.12);
+    background: #fffef5;
+  }
+
+  /* ===== KEY-VALUE GRID (Section 6) ===== */
+  .kv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88em;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .kv-table th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .kv-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e8ecf1;
+    vertical-align: middle;
+  }
+
+  .kv-table tr:nth-child(even) td { background: #fafbfd; }
+
+  .kv-table .q-cell {
+    font-weight: 600;
+    color: var(--navy);
+    min-width: 220px;
+    width: 35%;
+    background: #f1f5fb;
+    border-right: 2px solid var(--navy);
+  }
+
+  .kv-table .a-cell input,
+  .kv-table .a-cell textarea {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #dce1e8;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 1em;
+  }
+
+  .kv-table .a-cell input:focus,
+  .kv-table .a-cell textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(184,150,12,0.12);
+  }
+
+  /* Two-column KV layout for Section 6 */
+  .president-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .president-grid .pg-header {
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: 0.88em;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .president-grid .pg-row {
+    display: contents;
+  }
+
+  .president-grid .pg-cell {
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e8ecf1;
+    align-items: center;
+    font-size: 0.88em;
+  }
+
+  .president-grid .pg-cell:nth-child(4n+3),
+  .president-grid .pg-cell:nth-child(4n+4) {
+    background: #fafbfd;
+  }
+
+  .president-grid .pg-cell label {
+    font-weight: 600;
+    color: var(--navy);
+    min-width: 180px;
+    flex-shrink: 0;
+    font-size: 0.92em;
+  }
+
+  .president-grid .pg-cell input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #dce1e8;
+    border-radius: 3px;
+    font-family: inherit;
+  }
+
+  .president-grid .pg-cell input:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  /* ===== SIDE-BY-SIDE TABLES (Sec 7, 8, 9) ===== */
+  .dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 10px;
+  }
+
+  /* ===== DECLARATION ===== */
+  .declaration {
+    background: #fffdf0;
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+    padding: 20px 25px;
+    margin: 25px 0 15px;
+  }
+
+  .declaration h3 {
+    color: var(--navy);
+    font-size: 0.95em;
+    margin-bottom: 8px;
+  }
+
+  .declaration p {
+    font-size: 0.85em;
+    color: #555;
+    margin-bottom: 15px;
+  }
+
+  .declaration .dec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .declaration label {
+    font-size: 0.75em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--navy);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .declaration input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-family: inherit;
+  }
+
+  .declaration input:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  /* ===== BUTTONS ===== */
+  .action-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .btn:hover { transform: translateY(-1px); }
+
+  .btn-primary {
+    background: var(--success);
+    color: white;
+    box-shadow: 0 2px 8px rgba(22,163,74,0.3);
+  }
+
+  .btn-secondary {
+    background: var(--navy);
+    color: white;
+    box-shadow: 0 2px 8px rgba(26,39,68,0.2);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: white;
+    box-shadow: 0 2px 8px rgba(184,150,12,0.3);
+  }
+
+  /* ===== NAV ARROWS ===== */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e8ecf1;
+  }
+
+  .nav-btn {
+    padding: 8px 20px;
+    border: 1px solid var(--navy);
+    background: white;
+    color: var(--navy);
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85em;
+    transition: all 0.2s;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: var(--navy);
+    color: white;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* ===== TOAST ===== */
+  .toast-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 14px 24px;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.88em;
+    z-index: 9999;
+    transform: translateX(500px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .toast-box.show { transform: translateX(0); }
+  .toast-box.ok { background: var(--success); }
+  .toast-box.err { background: var(--danger); }
+
+  .autosave-badge {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--navy);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.78em;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 999;
+  }
+
+  .autosave-badge.show { opacity: 1; }
+
+  /* ===== FOOTER ===== */
+  .site-footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .header-top { flex-direction: column; align-items: flex-start; }
+    .header-right { text-align: left; }
+    .dual-grid { grid-template-columns: 1fr; }
+    .president-grid { grid-template-columns: 1fr; }
+    .tab-strip button { font-size: 0.7em; padding: 7px 8px; }
+    .kv-table .q-cell { min-width: 150px; width: 40%; }
+  }
+
+  @media (max-width: 600px) {
+    .tab-strip { gap: 2px; }
+    .tab-strip button { font-size: 0.65em; padding: 6px 6px; }
+    .tab-strip button .num { width: 16px; height: 16px; font-size: 0.8em; }
+    .meta-card { grid-template-columns: 1fr; }
+    .president-grid .pg-cell { flex-direction: column; align-items: flex-start; }
+    .president-grid .pg-cell label { min-width: auto; }
+  }
+
+  @media print {
+    .tab-strip, .action-bar, .nav-row, .progress-wrap, .autosave-badge, .toast-box { display: none !important; }
+    .tab-panel { display: block !important; page-break-inside: avoid; margin-bottom: 15px; }
+    body { font-size: 9px; }
+    .main-header { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toast-box" id="toastBox"></div>
+<div class="autosave-badge" id="asb">💾 Auto-saved</div>
+
+<!-- ===== HEADER ===== -->
+<header class="main-header">
+  <div class="header-top">
+    <div class="header-left">
+      <h1>Hindustan Scouts and Guides Association — Telangana State</h1>
+      <div class="subtitle">Official Data Collection Questionnaire — School Implementation &amp; Documentation</div>
+    </div>
+    <div class="header-right">
+      <span>Filled By: ______________________</span>
+      <span>Designation: ____________________</span>
+      <span>Date: ____________ Seal: _______</span>
+    </div>
+  </div>
+  <div class="header-bar"></div>
+</header>
+
+<!-- ===== META ===== -->
+<div class="meta-card">
+  <div><label>Filled By (Full Name) *</label><input type="text" name="filled_by" id="filled_by" placeholder="Your full name" required></div>
+  <div><label>Designation</label><input type="text" name="designation_meta" id="designation_meta" placeholder="Your role"></div>
+  <div><label>Date</label><input type="date" name="form_date" id="form_date"></div>
+  <div><label>Contact / Email</label><input type="text" name="contact_email" id="contact_email" placeholder="Phone or email for follow-up"></div>
+</div>
+
+<div class="page-container">
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <span style="font-weight:600;font-size:0.85em;color:var(--navy);">Progress:</span>
+    <div class="bar"><div class="fill" id="pFill"></div></div>
+    <span class="pct" id="pPct">0%</span>
+  </div>
+
+  <!-- Tab Strip -->
+  <div class="tab-strip" id="tabStrip"></div>
+
+  <form id="mainForm" autocomplete="off">
+    <div id="panels"></div>
+
+    <!-- Declaration -->
+    <div class="declaration">
+      <h3>📌 DECLARATION</h3>
+      <p>I declare that all information provided is accurate and officially approved.</p>
+      <div class="dec-grid">
+        <div><label>Name</label><input type="text" name="dec_name" placeholder="Full name"></div>
+        <div><label>Designation</label><input type="text" name="dec_designation" placeholder="Designation"></div>
+        <div><label>Date</label><input type="date" name="dec_date"></div>
+        <div><label>Signature (type full name)</label><input type="text" name="dec_signature" placeholder="Type your full name"></div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-gold" onclick="saveDraft()">💾 Save Draft</button>
+      <button type="button" class="btn btn-secondary" onclick="downloadData()">📥 Download Response</button>
+      <button type="submit" class="btn btn-primary">🚀 Submit Form</button>
+    </div>
+  </form>
+</div>
+
+<div class="site-footer">
+  © 2025 Hindustan Scouts and Guides Association — Telangana State · Form auto-saves every 30 seconds
+</div>
+
+<script>
+// ===== CONFIG =====
+const EMAIL = "hsgatelangana@gmail.com"; // ← CHANGE THIS TO YOUR EMAIL
+
+// ===== DATA =====
+const SECS = [
+  { s: "Cubs/Bulbuls", st: ["Praveshika","Rajat Kiran","Swarn Kiran","Heerak Kiran","Rajya Puraskar"] },
+  { s: "Scouts/Guides", st: ["Praveshika","Komal Pad","Dhruv Pad","Guru Pad","Rajya Puraskar"] },
+  { s: "Rovers/Rangers", st: ["Praveshika","Rajat Sitara","Swarn Sitara","Heerak Sitara","President Award","In-Service"] }
+];
+
+const TABS = [
+  { id:"syl", n:1, l:"Syllabus", i:"📚",
+    cols:["Topics / Subjects","Practical Skills","Activities","Evaluation Method","Who Evaluates?","Min Age","Max Age","Duration / Period"],
+    types:["t","t","t","t","t","n","n","t"] },
+  { id:"uni", n:2, l:"Uniform Details", i:"👔",
+    cols:["Scarf Colour","Scarf Pattern","Woggle (type/colour)","Cap / Beret","Shirt/Blouse Colour","Belt Colour","Stage Badge Name","Badge Placement","Issued By"],
+    types:["t","t","t","t","t","t","t","t","t"] },
+  { id:"bdg", n:3, l:"Badge System", i:"🏅",
+    cols:["Mandatory Badge Name","Badge Placement","When Awarded?","Who Issues?","Proficiency Badges (list)","Min Proficiency Badges Req","Special/Service Badges","Special Badge Approval Authority"],
+    types:["t","t","t","t","t","n","t","t"] },
+  { id:"cmp", n:4, l:"Training Camps", i:"⛺",
+    cols:["Camp Name","Level (D/S/N)","Conducted By","Duration (Days)","Fee (₹)","Mandatory? (Y/N)","When in Journey?","Any Other Camp?","Accommodation Type"],
+    types:["t","t","t","n","n","t","t","t","t"] },
+  { id:"cer", n:5, l:"Certification", i:"📜",
+    cols:["Certificate Name (Full)","Level (D/S/N)","Who Issues?","Who Signs?","Application Process","Logbook Req? (Y/N)","Community Service Req? (Y/N)","Certificate Validity"],
+    types:["t","t","t","t","t","t","t","t"] },
+  { id:"prs", n:6, l:"President Award", i:"🏆", custom:"president" },
+  { id:"log", n:7, l:"Logbook", i:"📒", custom:"logbook" },
+  { id:"tra", n:8, l:"Training Authority", i:"🎓", custom:"training" },
+  { id:"fee", n:9, l:"Fee Structure", i:"💰", custom:"fees" }
+];
+
+const PRES_Q = [
+  ["Eligible Section(s)","Minimum / Maximum Age"],
+  ["Required Prior Stages Completed","Mandatory Badges to Earn (list all)"],
+  ["Camps Required (name each)","Total Camp Days Required"],
+  ["Community Service Minimum Hours","Community Service Nature / Type"],
+  ["Logbook — Compulsory? What to Include","Special Project / Challenge Required?"],
+  ["Physical Fitness Test Required?","Who Evaluates at District Level?"],
+  ["Who Evaluates at State Level?","Who Gives Final Approval (National)?"],
+  ["Who Issues the President Award Cert?","Who Signs the President Award Cert?"],
+  ["Investiture Ceremony Held? (Y/N)","Application Form — Where to Obtain?"],
+  ["Processing Time After Submission","Interview / Board Evaluation Process?"]
+];
+
+const LOG_Q = [
+  {s:"Cubs/Bulbuls",q:"Compulsory at all stages?"},{s:"Cubs/Bulbuls",q:"What to record?"},
+  {s:"Scouts/Guides",q:"Compulsory at all stages?"},{s:"Scouts/Guides",q:"What to record?"},
+  {s:"Rovers/Rangers",q:"Compulsory at all stages?"},{s:"Rovers/Rangers",q:"What to record?"}
+];
+
+const TRA_R = ["Who gives training?","Trainer designation","Trainer min qualification","Who conducts exams?","Who approves promotions?"];
+
+const FEE_R = ["President Award App.","District Camp","State Camp","National Camp","Badge (per badge)","Uniform (per set)","Identity Card","Late/Re-application"];
+
+// ===== BUILD =====
+function init() {
+  buildTabs();
+  buildPanels();
+  activateTab(0);
+  loadDraft();
+  updateProgress();
+  document.getElementById('mainForm').addEventListener('input', updateProgress);
+  document.getElementById('mainForm').addEventListener('submit', submitForm);
+  setInterval(autoSave, 30000);
+}
+
+function buildTabs() {
+  document.getElementById('tabStrip').innerHTML = TABS.map((t,i)=>
+    `<button type="button" data-i="${i}" onclick="activateTab(${i})"><span class="num">${t.n}</span>${t.i} ${t.l}</button>`
+  ).join('');
+}
+
+function buildPanels() {
+  let h = '';
+  TABS.forEach((tab,i)=>{
+    h += `<div class="tab-panel" data-i="${i}">`;
+    if (tab.cols) {
+      h += buildDataTable(tab);
+    } else if (tab.custom==='president') {
+      h += buildPresident();
+    } else if (tab.custom==='logbook') {
+      h += buildLogbook();
+    } else if (tab.custom==='training') {
+      h += buildTraining();
+    } else if (tab.custom==='fees') {
+      h += buildFees();
+    }
+    h += buildNavRow(i);
+    h += '</div>';
+  });
+  document.getElementById('panels').innerHTML = h;
+}
+
+function buildDataTable(tab) {
+  const title_map = {
+    syl: "1. SYLLABUS — Stage-wise, Section-wise",
+    uni: "2. UNIFORM DETAILS — Stage-wise (Scarf, Woggle, Badge)",
+    bdg: "3. BADGE SYSTEM — Mandatory · Proficiency · Special",
+    cmp: "4. TRAINING CAMPS — District / State / National",
+    cer: "5. CERTIFICATION — Stage-wise (CRITICAL)"
+  };
+  let h = `<div class="sec-title">${title_map[tab.id]||tab.l}</div>`;
+  h += '<div class="data-table-wrap"><table class="data-table"><thead><tr>';
+  h += '<th>Section</th><th>Stage</th>';
+  tab.cols.forEach(c=>h+=`<th>${c}</th>`);
+  h += '</tr></thead><tbody>';
+  SECS.forEach(sec=>{
+    sec.st.forEach((st,si)=>{
+      h += '<tr>';
+      if(si===0) h+=`<td class="sec-cell" rowspan="${sec.st.length}">${sec.s}</td>`;
+      h += `<td class="stage-cell">${st}</td>`;
+      tab.cols.forEach((c,ci)=>{
+        const nm = `${tab.id}_${sec.s.replace(/\//g,'')}_${st.replace(/\s/g,'')}_${ci}`;
+        const tp = (tab.types&&tab.types[ci]==='n')?'number':'text';
+        h += `<td><input type="${tp}" name="${nm}" placeholder="…"${tp==='number'?' min="0"':''}></td>`;
+      });
+      h += '</tr>';
+    });
+  });
+  h += '</tbody></table></div>';
+  return h;
+}
+
+function buildPresident() {
+  let h = '<div class="sec-title">6. PRESIDENT (RASHTRAPATI) AWARD — Full Details</div>';
+  h += '<div class="president-grid">';
+  h += '<div class="pg-header">Requirement</div><div class="pg-header">Answer</div>';
+  // Flatten into left-right pairs
+  PRES_Q.forEach((pair,ri)=>{
+    pair.forEach((q,ci)=>{
+      const nm = `prs_${ri}_${ci}`;
+      h += `<div class="pg-cell"><label>${q}</label><input type="text" name="${nm}" placeholder="…"></div>`;
+      // We need the answer cell next to it... Actually the president-grid is 2-col, each pg-cell is one grid cell
+      // Let me restructure: each row has 2 cells, each cell has Q + A
+    });
+  });
+  h += '</div>';
+  
+  // Actually let me redo this as a proper 4-column table like the PDF
+  h = '<div class="sec-title">6. PRESIDENT (RASHTRAPATI) AWARD — Full Details</div>';
+  h += '<div class="data-table-wrap"><table class="kv-table"><thead><tr>';
+  h += '<th>Requirement</th><th>Answer</th><th>Requirement (cont.)</th><th>Answer</th>';
+  h += '</tr></thead><tbody>';
+  PRES_Q.forEach((pair,ri)=>{
+    h += '<tr>';
+    pair.forEach((q,ci)=>{
+      const nm = `prs_${ri}_${ci}`;
+      h += `<td class="q-cell">${q}</td><td class="a-cell"><input type="text" name="${nm}" placeholder="Enter answer…"></td>`;
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table></div>';
+  return h;
+}
+
+function buildLogbook() {
+  let h = '<div class="sec-title">7. LOGBOOK SYSTEM</div>';
+  h += '<div class="data-table-wrap"><table class="kv-table"><thead><tr>';
+  h += '<th>Section</th><th>Logbook Question</th><th>Answer</th>';
+  h += '</tr></thead><tbody>';
+  LOG_Q.forEach((item,i)=>{
+    h += `<tr><td class="q-cell">${item.s}</td><td style="font-weight:500">${item.q}</td>`;
+    h += `<td class="a-cell"><textarea name="log_${i}" rows="2" placeholder="Enter answer…"></textarea></td></tr>`;
+  });
+  h += '</tbody></table></div>';
+  return h;
+}
+
+function buildTraining() {
+  let h = '<div class="sec-title">8. TRAINING & EVALUATION AUTHORITY</div>';
+  h += '<div class="data-table-wrap"><table class="kv-table"><thead><tr>';
+  h += '<th>Training / Evaluation</th><th>District</th><th>State</th><th>National</th>';
+  h += '</tr></thead><tbody>';
+  TRA_R.forEach((row,i)=>{
+    h += `<tr><td class="q-cell">${row}</td>`;
+    ['d','s','n'].forEach(l=>{
+      h += `<td class="a-cell"><input type="text" name="tra_${i}_${l}" placeholder="…"></td>`;
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table></div>';
+  return h;
+}
+
+function buildFees() {
+  let h = '<div class="sec-title">9. FEE STRUCTURE (D=District, S=State, N=National)</div>';
+  h += '<div class="data-table-wrap"><table class="kv-table"><thead><tr>';
+  h += '<th>Fee Item</th><th>Amount (₹)</th><th>Stage(s)</th><th>D/S/N</th>';
+  h += '</tr></thead><tbody>';
+  FEE_R.forEach((item,i)=>{
+    h += `<tr><td class="q-cell">${item}</td>`;
+    h += `<td class="a-cell"><input type="number" name="fee_${i}_amt" min="0" placeholder="₹"></td>`;
+    h += `<td class="a-cell"><input type="text" name="fee_${i}_stg" placeholder="…"></td>`;
+    h += `<td class="a-cell"><input type="text" name="fee_${i}_lvl" placeholder="D/S/N"></td>`;
+    h += '</tr>';
+  });
+  h += '</tbody></table></div>';
+  return h;
+}
+
+function buildNavRow(i) {
+  return `<div class="nav-row">
+    <button type="button" class="nav-btn" onclick="activateTab(${i-1})" ${i===0?'disabled':''}>◀ Previous</button>
+    <button type="button" class="nav-btn" onclick="activateTab(${i+1})" ${i===TABS.length-1?'disabled':''}>Next ▶</button>
+  </div>`;
+}
+
+// ===== TABS =====
+function activateTab(i) {
+  if(i<0||i>=TABS.length) return;
+  document.querySelectorAll('.tab-strip button').forEach((b,j)=>b.classList.toggle('active',j===i));
+  document.querySelectorAll('.tab-panel').forEach((p,j)=>p.classList.toggle('active',j===i));
+  document.querySelector('.tab-strip').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ===== PROGRESS =====
+function updateProgress() {
+  const els = document.querySelectorAll('#mainForm input, #mainForm textarea');
+  let t=0, f=0;
+  els.forEach(el=>{
+    if(el.name&&el.type!=='submit'){t++;if(el.value.trim())f++;}
+  });
+  const p = t?Math.round(f/t*100):0;
+  document.getElementById('pFill').style.width = p+'%';
+  document.getElementById('pPct').textContent = p+'%';
+}
+
+// ===== SAVE / LOAD =====
+function getData() {
+  const d = {};
+  document.querySelectorAll('#mainForm input, #mainForm textarea, .meta-card input').forEach(el=>{
+    if(el.name) d[el.name]=el.value;
+  });
+  return d;
+}
+
+function saveDraft() {
+  localStorage.setItem('hsga_draft', JSON.stringify(getData()));
+  toast('Draft saved!','ok');
+}
+
+function autoSave() {
+  localStorage.setItem('hsga_draft', JSON.stringify(getData()));
+  const b=document.getElementById('asb');b.classList.add('show');setTimeout(()=>b.classList.remove('show'),2000);
+}
+
+function loadDraft() {
+  const raw = localStorage.getItem('hsga_draft');
+  if(!raw) return;
+  try {
+    const d = JSON.parse(raw);
+    Object.keys(d).forEach(k=>{
+      const el = document.querySelector(`[name="${k}"]`);
+      if(el&&d[k]) el.value = d[k];
+    });
+    toast('Previous draft loaded','ok');
+  } catch(e){}
+}
+
+// ===== DOWNLOAD =====
+function downloadData() {
+  const d = getData();
+  d._title = "HSGA Telangana Official Questionnaire";
+  d._exported = new Date().toISOString();
+  const blob = new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `HSGA_Response_${(d.filled_by||'unknown').replace(/\s/g,'_')}_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Downloaded!','ok');
+}
+
+// ===== SUBMIT =====
+async function submitForm(e) {
+  e.preventDefault();
+  const name = document.querySelector('[name="filled_by"]').value.trim();
+  if(!name){toast('Please enter your name first','err');return;}
+  
+  const d = getData();
+  d._title = "HSGA Telangana Official Questionnaire";
+  d._submitted = new Date().toISOString();
+
+  try {
+    const fd = new FormData();
+    fd.append('_subject',`HSGA Form: ${name}`);
+    fd.append('_template','table');
+    Object.keys(d).forEach(k=>{if(d[k])fd.append(k,d[k]);});
+    
+    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`,{method:'POST',body:fd});
+    if(r.ok){
+      toast('✅ Submitted successfully!','ok');
+      downloadData();
+    } else throw new Error();
+  } catch(err) {
+    toast('📥 Downloading response file (offline mode)','err');
+    downloadData();
+  }
+}
+
+// ===== TOAST =====
+function toast(msg,type) {
+  const t=document.getElementById('toastBox');
+  t.textContent=msg;t.className=`toast-box ${type} show`;
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
